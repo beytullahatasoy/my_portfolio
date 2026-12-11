@@ -4,17 +4,25 @@ document.addEventListener("DOMContentLoaded", () => {
   const navbar = document.querySelector(".navbar");
   const navLinks = document.querySelectorAll(".navbar a");
 
-  menuIcon.onclick = () => {
-    menuIcon.classList.toggle("bx-x");
-    navbar.classList.toggle("active");
-  };
+  function setMenuOpen(open) {
+    menuIcon.classList.toggle("bx-x", open);
+    menuIcon.classList.toggle("bx-menu", !open);
+    menuIcon.setAttribute("aria-expanded", String(open));
+    navbar.classList.toggle("active", open);
+  }
+
+  menuIcon.onclick = () => setMenuOpen(!navbar.classList.contains("active"));
 
   // Close mobile menu when clicking a link
   navLinks.forEach(link => {
-    link.addEventListener("click", () => {
-      menuIcon.classList.remove("bx-x");
-      navbar.classList.remove("active");
-    });
+    link.addEventListener("click", () => setMenuOpen(false));
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && navbar.classList.contains("active")) {
+      setMenuOpen(false);
+      menuIcon.focus();
+    }
   });
 
   /* --- SCROLL SPY & HEADER GLASS EFFECTS --- */
@@ -30,18 +38,15 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     // Active link highlighting on scroll
-    let top = window.scrollY;
-    sections.forEach(sec => {
-      let offset = sec.offsetTop - 150;
-      let height = sec.offsetHeight;
-      let id = sec.getAttribute("id");
-
-      if (top >= offset && top < offset + height) {
-        navLinks.forEach(link => {
-          link.classList.remove("active");
-          document.querySelector(".navbar a[href*=" + id + "]").classList.add("active");
-        });
+    let activeSection = sections[0];
+    sections.forEach(section => {
+      const scrollMargin = parseFloat(getComputedStyle(section).scrollMarginTop) || 0;
+      if (section.getBoundingClientRect().top <= Math.max(header.offsetHeight, scrollMargin) + 2) {
+        activeSection = section;
       }
+    });
+    navLinks.forEach(link => {
+      link.classList.toggle("active", link.hash === "#" + activeSection.id);
     });
   };
 
@@ -90,6 +95,20 @@ document.addEventListener("DOMContentLoaded", () => {
   /* --- PORTFOLIO DYNAMIC FILTERING --- */
   const filterBtns = document.querySelectorAll(".filter-btn");
   const portfolioBoxes = document.querySelectorAll(".portfolio-box");
+  const hideTimers = new WeakMap();
+
+  portfolioBoxes.forEach(box => {
+    const image = box.querySelector("img");
+    const hideBrokenImage = () => { image.hidden = true; };
+    image.addEventListener("error", hideBrokenImage);
+    if (image.complete && !image.naturalWidth) hideBrokenImage();
+
+    const detailsToggle = box.querySelector(".portfolio-details-toggle");
+    detailsToggle.addEventListener("click", () => {
+      const open = box.classList.toggle("details-open");
+      detailsToggle.setAttribute("aria-expanded", String(open));
+    });
+  });
 
   filterBtns.forEach(btn => {
     btn.addEventListener("click", () => {
@@ -100,23 +119,21 @@ document.addEventListener("DOMContentLoaded", () => {
       const filterValue = btn.getAttribute("data-filter");
 
       portfolioBoxes.forEach(box => {
-        const categories = box.getAttribute("data-category").split(" ");
+        const show = filterValue === "all" || box.dataset.category.split(" ").includes(filterValue);
+        clearTimeout(hideTimers.get(box));
 
-        if (filterValue === "all" || categories.includes(filterValue)) {
-          // Reset styles and transition in
-          box.style.display = "block";
-          setTimeout(() => {
-            box.style.opacity = "1";
-            box.style.transform = "scale(1)";
-          }, 30);
-        } else {
-          // Transition out and hide
-          box.style.opacity = "0";
-          box.style.transform = "scale(0.85)";
-          setTimeout(() => {
-            box.style.display = "none";
-          }, 350); // Match style.css transitions
+        if (show && box.hidden) {
+          box.hidden = false;
+          // Apply the starting state before transitioning a card back in.
+          box.getBoundingClientRect();
         }
+        box.classList.toggle("is-filtered", !show);
+        box.inert = !show;
+        if (show || box.hidden) return;
+
+        box.classList.remove("details-open");
+        box.querySelector(".portfolio-details-toggle").setAttribute("aria-expanded", "false");
+        hideTimers.set(box, setTimeout(() => { box.hidden = true; }, 300));
       });
     });
   });

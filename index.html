@@ -13,7 +13,7 @@
   <title>Beytullah Atasoy | Cloud & Backend Engineer</title>
 
   <link rel="shortcut icon" href="img/ico.png" type="image/x-icon" />
-  <link rel="stylesheet" href="style.css?v=1.0.3" />
+  <link rel="stylesheet" href="style.css?v=1.0.4" />
 
   <!-- Font & Icon Libraries -->
   <link href="https://cdn.jsdelivr.net/npm/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet" />
@@ -32,17 +32,17 @@
   <header class="header">
     <a href="#home" class="logo">Beytullah<span> Atasoy</span></a>
 
-    <i class="bx bx-menu" id="menu-icon"></i>
+    <button type="button" class="bx bx-menu" id="menu-icon" aria-label="Toggle navigation" aria-controls="primary-navigation" aria-expanded="false"></button>
 
-    <nav class="navbar">
+    <nav class="navbar" id="primary-navigation">
       <a href="#home" class="active">Home</a>
       <a href="#aboutme">About</a>
-      <a href="#education">Experiences</a>
+      <a href="#education">Experience</a>
       <a href="#awards">Awards</a>
       <a href="#skills">Skills</a>
       <a href="#portfolio">Projects</a>
       <a href="#certificates">Certificates</a>
-      <a href="#contact">Contact</a>
+      <a href="#contact" class="nav-contact">Contact</a>
     </nav>
   </header>
   <!-- NAVIGATION HEADER END -->
@@ -87,7 +87,7 @@
     </div>
 
     <div class="home-img">
-      <img src="img/profil.jpg" alt="Beytullah Atasoy Profile" />
+      <img src="img/profile-huawei.jpeg" width="1536" height="2048" fetchpriority="high" alt="Beytullah Atasoy at Huawei" />
     </div>
   </section>
   <!-- HERO SECTION END -->
@@ -99,7 +99,7 @@
 
     <div class="about-container">
       <div class="about-img">
-        <img src="img/profil.jpg" alt="Beytullah Atasoy Portrait" />
+        <img src="img/profile-huawei.jpeg" width="1536" height="2048" loading="lazy" decoding="async" alt="Beytullah Atasoy in front of the Huawei logo" />
       </div>
 
       <div class="about-content">
@@ -113,7 +113,7 @@
         </p>
 
         <div class="info-cards">
-          <div class="info-card">
+          <div class="info-card info-card-wide">
             <i class="bi bi-mortarboard-fill"></i>
             <div>
               <h4>Education</h4>
@@ -128,17 +128,17 @@
             </div>
           </div>
           <div class="info-card">
-            <i class="bi bi-envelope-check-fill"></i>
-            <div>
-              <h4>Mail</h4>
-              <p>beytullahatasoy55@gmail.com</p>
-            </div>
-          </div>
-          <div class="info-card">
             <i class="bi bi-briefcase-fill"></i>
             <div>
               <h4>Freelance</h4>
               <p>Available</p>
+            </div>
+          </div>
+          <div class="info-card info-card-wide">
+            <i class="bi bi-envelope-check-fill"></i>
+            <div>
+              <h4>Email</h4>
+              <p>beytullahatasoy55@gmail.com</p>
             </div>
           </div>
         </div>
@@ -498,182 +498,219 @@
 
     <div class="portfolio-container">
       <!-- PROJECT 1 -->
-      <a href="https://github.com/beytullahatasoy/EduVisionAI1" target="_blank" class="portfolio-box"
-        data-category="ai-ml mobile cloud-web">
-        <img src="img/edu.png" alt="EduVisionAI Project" />
-        <div class="portfolio-overlay">
-          <h3>EduVisionAI</h3>
-          <div class="tech-tags-overlay">
-            <span>React Native</span>
-            <span>Python</span>
-            <span>TTS</span>
-            <span>Huawei Cloud</span>
+      <article class="portfolio-box" data-category="ai-ml mobile cloud-web">
+        <a href="https://github.com/beytullahatasoy/EduVisionAI1" target="_blank" class="portfolio-link" aria-label="EduVisionAI on GitHub">
+          <img src="img/edu.png" alt="EduVisionAI Project" loading="lazy" decoding="async" />
+          <span class="portfolio-label" aria-hidden="true">EduVisionAI</span>
+          <div class="portfolio-overlay" id="project-details-1">
+            <h3>EduVisionAI</h3>
+            <div class="tech-tags-overlay">
+              <span>React Native</span>
+              <span>Python</span>
+              <span>TTS</span>
+              <span>Huawei Cloud</span>
+            </div>
+            <p>
+              Co-built an accessibility prototype for users with visual or
+              hearing impairments in two weeks with a three-person team.
+              Contributed to mobile development and integrated AI and TTS.
+            </p>
+            <div class="github-click-indicator">
+              <i class="bi bi-github"></i> View on GitHub
+            </div>
           </div>
-          <p>
-            Co-built an accessibility prototype for users with visual or
-            hearing impairments in two weeks with a three-person team.
-            Contributed to mobile development and integrated AI and TTS.
-          </p>
-          <div class="github-click-indicator">
-            <i class="bi bi-github"></i> View on GitHub
-          </div>
-        </div>
-      </a>
+        </a>
+        <button type="button" class="portfolio-details-toggle" aria-label="EduVisionAI details" aria-expanded="false"
+          aria-controls="project-details-1"><i class="bi bi-info-circle" aria-hidden="true"></i></button>
+      </article>
 
       <!-- PROJECT 2 -->
-      <a href="https://github.com/beytullahatasoy/ReGreen" target="_blank" class="portfolio-box"
-        data-category="ai-ml cloud-web">
-        <img src="img/regreen.png" alt="ReGreen workspace showing a wildfire recovery priority map" />
-        <div class="portfolio-overlay">
-          <h3>ReGreen</h3>
-          <div class="tech-tags-overlay">
-            <span>ASP.NET Core</span>
-            <span>EF Core</span>
-            <span>SQL Server</span>
-            <span>Python</span>
-            <span>React</span>
+      <article class="portfolio-box" data-category="ai-ml cloud-web">
+        <a href="https://github.com/beytullahatasoy/ReGreen" target="_blank" class="portfolio-link" aria-label="ReGreen on GitHub">
+          <img src="img/regreen.png" alt="ReGreen workspace showing a wildfire recovery priority map" loading="lazy" decoding="async" />
+          <span class="portfolio-label" aria-hidden="true">ReGreen</span>
+          <div class="portfolio-overlay" id="project-details-2">
+            <h3>ReGreen</h3>
+            <div class="tech-tags-overlay">
+              <span>ASP.NET Core</span>
+              <span>EF Core</span>
+              <span>SQL Server</span>
+              <span>Python</span>
+              <span>React</span>
+            </div>
+            <p>
+              Built the backend for post-wildfire recovery analysis across 53
+              fire areas and 37,163 grid cells. Implemented 19 API endpoints
+              and contributed to a suite of 119 backend tests.
+            </p>
+            <div class="github-click-indicator">
+              <i class="bi bi-github"></i> View on GitHub
+            </div>
           </div>
-          <p>
-            Built the backend for post-wildfire recovery analysis across 53
-            fire areas and 37,163 grid cells. Implemented 19 API endpoints
-            and contributed to a suite of 119 backend tests.
-          </p>
-          <div class="github-click-indicator">
-            <i class="bi bi-github"></i> View on GitHub
-          </div>
-        </div>
-      </a>
+        </a>
+        <button type="button" class="portfolio-details-toggle" aria-label="ReGreen details" aria-expanded="false"
+          aria-controls="project-details-2"><i class="bi bi-info-circle" aria-hidden="true"></i></button>
+      </article>
 
       <!-- PROJECT 3 -->
-      <a href="https://github.com/beytullahatasoy/PaymentSystem" target="_blank" class="portfolio-box"
-        data-category="cloud-web">
-        <img src="img/paymentSystem.svg" alt="PaymentSystem Project" />
-        <div class="portfolio-overlay">
-          <h3>PaymentSystem</h3>
-          <div class="tech-tags-overlay">
-            <span>C#</span>
-            <span>ASP.NET Core</span>
-            <span>EF Core</span>
-            <span>SQL Server</span>
+      <article class="portfolio-box" data-category="cloud-web">
+        <a href="https://github.com/beytullahatasoy/PaymentSystem" target="_blank" class="portfolio-link" aria-label="PaymentSystem on GitHub">
+          <img src="img/paymentSystem.svg" alt="PaymentSystem Project" loading="lazy" decoding="async" />
+          <span class="portfolio-label" aria-hidden="true">PaymentSystem</span>
+          <div class="portfolio-overlay" id="project-details-3">
+            <h3>PaymentSystem</h3>
+            <div class="tech-tags-overlay">
+              <span>C#</span>
+              <span>ASP.NET Core</span>
+              <span>EF Core</span>
+              <span>SQL Server</span>
+            </div>
+            <p>
+              Built a four-layer payment simulation with 16 REST endpoints
+              across six controllers, with balance and daily-limit checks
+              and approved or declined transaction records.
+            </p>
+            <div class="github-click-indicator">
+              <i class="bi bi-github"></i> View on GitHub
+            </div>
           </div>
-          <p>
-            Built a four-layer payment simulation with 16 REST endpoints
-            across six controllers, with balance and daily-limit checks
-            and approved or declined transaction records.
-          </p>
-          <div class="github-click-indicator">
-            <i class="bi bi-github"></i> View on GitHub
-          </div>
-        </div>
-      </a>
+        </a>
+        <button type="button" class="portfolio-details-toggle" aria-label="PaymentSystem details" aria-expanded="false"
+          aria-controls="project-details-3"><i class="bi bi-info-circle" aria-hidden="true"></i></button>
+      </article>
 
       <!-- PROJECT 4 -->
-      <a href="https://github.com/beytullahatasoy/StockPriceAI" target="_blank" class="portfolio-box"
-        data-category="ai-ml">
-        <img src="img/stockPrice.png" alt="StockPriceAI Project" />
-        <div class="portfolio-overlay">
-          <h3>StockPriceAI</h3>
-          <div class="tech-tags-overlay">
-            <span>Python</span>
-            <span>PyTorch</span>
-            <span>LSTM / GRU</span>
-            <span>Streamlit</span>
+      <article class="portfolio-box" data-category="ai-ml">
+        <a href="https://github.com/beytullahatasoy/StockPriceAI" target="_blank" class="portfolio-link" aria-label="StockPriceAI on GitHub">
+          <img src="img/stockPrice.png" alt="StockPriceAI Project" loading="lazy" decoding="async" />
+          <span class="portfolio-label" aria-hidden="true">StockPriceAI</span>
+          <div class="portfolio-overlay" id="project-details-4">
+            <h3>StockPriceAI</h3>
+            <div class="tech-tags-overlay">
+              <span>Python</span>
+              <span>PyTorch</span>
+              <span>LSTM / GRU</span>
+              <span>Streamlit</span>
+            </div>
+            <p>
+              Compared LSTM and GRU against a naive baseline for BIST 100,
+              global stocks, and cryptocurrencies. Evaluated forecasts with
+              MAE, RMSE, and MAPE in a four-module Streamlit app.
+            </p>
+            <div class="github-click-indicator">
+              <i class="bi bi-github"></i> View on GitHub
+            </div>
           </div>
-          <p>
-            Compared LSTM and GRU against a naive baseline for BIST 100,
-            global stocks, and cryptocurrencies. Evaluated forecasts with
-            MAE, RMSE, and MAPE in a four-module Streamlit app.
-          </p>
-          <div class="github-click-indicator">
-            <i class="bi bi-github"></i> View on GitHub
-          </div>
-        </div>
-      </a>
+        </a>
+        <button type="button" class="portfolio-details-toggle" aria-label="StockPriceAI details" aria-expanded="false"
+          aria-controls="project-details-4"><i class="bi bi-info-circle" aria-hidden="true"></i></button>
+      </article>
 
       <!-- PROJECT 5 -->
-      <a href="https://github.com/beytullahatasoy/FonIQ" target="_blank" class="portfolio-box"
-        data-category="mobile ai-ml">
-        <img src="img/fonIQ.png" alt="FonIQ Project" />
-        <div class="portfolio-overlay">
-          <h3>FonIQ</h3>
-          <div class="tech-tags-overlay">
-            <span>React Native</span>
-            <span>Expo</span>
-            <span>Node.js</span>
-            <span>Gemini API</span>
+      <article class="portfolio-box" data-category="mobile ai-ml">
+        <a href="https://github.com/beytullahatasoy/FonIQ" target="_blank" class="portfolio-link" aria-label="FonIQ on GitHub">
+          <img src="img/fonIQ.png" alt="FonIQ Project" loading="lazy" decoding="async" />
+          <span class="portfolio-label" aria-hidden="true">FonIQ</span>
+          <div class="portfolio-overlay" id="project-details-5">
+            <h3>FonIQ</h3>
+            <div class="tech-tags-overlay">
+              <span>React Native</span>
+              <span>Expo</span>
+              <span>TypeScript</span>
+              <span>Zustand</span>
+              <span>Node.js</span>
+              <span>Express</span>
+              <span>Gemini API</span>
+            </div>
+            <p>
+              AI-powered mobile app for exploring, comparing, and analyzing Turkish investment funds using sample data.
+            </p>
+            <div class="github-click-indicator">
+              <i class="bi bi-github"></i> View on GitHub
+            </div>
           </div>
-          <p>
-            AI-Powered Investment Fund Analysis Mobile Application. Explores
-            TEFAS funds with Gemini insights.
-          </p>
-          <div class="github-click-indicator">
-            <i class="bi bi-github"></i> View on GitHub
-          </div>
-        </div>
-      </a>
+        </a>
+        <button type="button" class="portfolio-details-toggle" aria-label="FonIQ details" aria-expanded="false"
+          aria-controls="project-details-5"><i class="bi bi-info-circle" aria-hidden="true"></i></button>
+      </article>
 
       <!-- PROJECT 6 -->
-      <a href="https://github.com/beytullahatasoy/odak" target="_blank" class="portfolio-box" data-category="mobile">
-        <img src="img/odak.png" alt="Odak Project" />
-        <div class="portfolio-overlay">
-          <h3>Odak</h3>
-          <div class="tech-tags-overlay">
-            <span>React Native</span>
-            <span>Expo</span>
-            <span>AsyncStorage</span>
+      <article class="portfolio-box" data-category="mobile">
+        <a href="https://github.com/beytullahatasoy/odak" target="_blank" class="portfolio-link" aria-label="Odak on GitHub">
+          <img src="img/odak.png" alt="Odak Project" loading="lazy" decoding="async" />
+          <span class="portfolio-label" aria-hidden="true">Odak</span>
+          <div class="portfolio-overlay" id="project-details-6">
+            <h3>Odak</h3>
+            <div class="tech-tags-overlay">
+              <span>React Native</span>
+              <span>Expo</span>
+              <span>TypeScript</span>
+              <span>Zustand</span>
+              <span>AsyncStorage</span>
+              <span>Notifee</span>
+            </div>
+            <p>
+              Focus timer and productivity tracker with session tracking, daily goals, streaks, and weekly analytics.
+            </p>
+            <div class="github-click-indicator">
+              <i class="bi bi-github"></i> View on GitHub
+            </div>
           </div>
-          <p>
-            A mobile productivity application offering personal focus, time management,
-            statistical analysis, and notification integration based on the Pomodoro technique.
-          </p>
-          <div class="github-click-indicator">
-            <i class="bi bi-github"></i> View on GitHub
-          </div>
-        </div>
-      </a>
+        </a>
+        <button type="button" class="portfolio-details-toggle" aria-label="Odak details" aria-expanded="false"
+          aria-controls="project-details-6"><i class="bi bi-info-circle" aria-hidden="true"></i></button>
+      </article>
 
       <!-- PROJECT 7 -->
-      <a href="https://github.com/beytullahatasoy/my_portfolio" target="_blank" class="portfolio-box"
-        data-category="cloud-web">
-        <img src="img/beyto.png" alt="My Portfolio Website Project" />
-        <div class="portfolio-overlay">
-          <h3>My Portfolio</h3>
-          <div class="tech-tags-overlay">
-            <span>HTML5</span>
-            <span>CSS3</span>
-            <span>Vanilla JS</span>
+      <article class="portfolio-box" data-category="cloud-web">
+        <a href="https://github.com/beytullahatasoy/my_portfolio" target="_blank" class="portfolio-link" aria-label="My Portfolio on GitHub">
+          <img src="img/beyto.png" alt="My Portfolio Website Project" loading="lazy" decoding="async" />
+          <span class="portfolio-label" aria-hidden="true">My Portfolio</span>
+          <div class="portfolio-overlay" id="project-details-7">
+            <h3>My Portfolio</h3>
+            <div class="tech-tags-overlay">
+              <span>HTML5</span>
+              <span>CSS3</span>
+              <span>Vanilla JS</span>
+            </div>
+            <p>
+              Designed and built as a personal portfolio showcasing projects,
+              skills, and experience.
+            </p>
+            <div class="github-click-indicator">
+              <i class="bi bi-github"></i> View on GitHub
+            </div>
           </div>
-          <p>
-            Designed and built as a personal portfolio showcasing projects,
-            skills, and experience.
-          </p>
-          <div class="github-click-indicator">
-            <i class="bi bi-github"></i> View on GitHub
-          </div>
-        </div>
-      </a>
+        </a>
+        <button type="button" class="portfolio-details-toggle" aria-label="My Portfolio details" aria-expanded="false"
+          aria-controls="project-details-7"><i class="bi bi-info-circle" aria-hidden="true"></i></button>
+      </article>
 
       <!-- PROJECT 8 -->
-      <a href="https://github.com/beytullahatasoy/sepet-rotasi" target="_blank" class="portfolio-box"
-        data-category="cloud-web">
-        <img src="img/sepet.png" alt="Sepet Rotası Project" />
-        <div class="portfolio-overlay">
-          <h3>Sepet Rotası</h3>
-          <div class="tech-tags-overlay">
-            <span>JavaScript</span>
-            <span>HTML5</span>
-            <span>Algorithms</span>
+      <article class="portfolio-box" data-category="mobile ai-ml">
+        <a href="https://github.com/beytullahatasoy/sepet-rotasi" target="_blank" class="portfolio-link" aria-label="SepetRotası AI on GitHub">
+          <img src="img/sepet.png" alt="Sepet Rotası Project" loading="lazy" decoding="async" />
+          <span class="portfolio-label" aria-hidden="true">SepetRotası AI</span>
+          <div class="portfolio-overlay" id="project-details-8">
+            <h3>SepetRotası AI</h3>
+            <div class="tech-tags-overlay">
+              <span>React Native</span>
+              <span>Expo</span>
+              <span>JavaScript</span>
+              <span>Gemini API</span>
+              <span>OpenStreetMap</span>
+            </div>
+            <p>
+              AI grocery assistant with multimodal input, sample price comparisons, and location-aware shopping plans.
+            </p>
+            <div class="github-click-indicator">
+              <i class="bi bi-github"></i> View on GitHub
+            </div>
           </div>
-          <p>
-            Shopping & Delivery Route Optimization. A web project that calculates
-            multi-stop delivery routes using the TSP algorithm to find the shortest
-            distance.
-          </p>
-          <div class="github-click-indicator">
-            <i class="bi bi-github"></i> View on GitHub
-          </div>
-        </div>
-      </a>
+        </a>
+        <button type="button" class="portfolio-details-toggle" aria-label="SepetRotası AI details" aria-expanded="false"
+          aria-controls="project-details-8"><i class="bi bi-info-circle" aria-hidden="true"></i></button>
+      </article>
 
     </div>
   </section>
@@ -866,7 +903,7 @@
     <ul class="list">
       <li><a href="#home">Home</a></li>
       <li><a href="#aboutme">About</a></li>
-      <li><a href="#education">Experiences</a></li>
+      <li><a href="#education">Experience</a></li>
       <li><a href="#portfolio">Portfolio</a></li>
     </ul>
 
@@ -925,7 +962,7 @@
   </div>
   <!-- EMAIL MODAL END -->
 
-  <script src="script.js?v=1.0.3"></script>
+  <script src="script.js?v=1.0.4"></script>
 </body>
 
 </html>
