@@ -54,7 +54,8 @@ document.addEventListener("DOMContentLoaded", () => {
   const words = [
     "Cloud Engineering & Infrastructure",
     "Backend Development with .NET",
-    "Huawei Cloud Architectures"
+    "Huawei Cloud Architectures",
+    "DevOps & Automation"
   ];
   let wordIdx = 0;
   let charIdx = 0;
